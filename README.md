@@ -2,6 +2,20 @@
 
 > License: GPL-3.0 · Author: huangdi
 
+[![Java](https://img.shields.io/badge/Java-25%2B-orange)](https://adoptium.net/)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
+[![Transport](https://img.shields.io/badge/Transport-WebSocket%20%2F%20WSS-4a90d9)](https://datatracker.ietf.org/doc/html/rfc6455)
+
+配套 **FCWall 模组 v0.1.0（Minecraft 26.2 / Fabric）** 的多人同步中枢。**只同步按键/帧，不传画面**，传输为 **WebSocket**（推荐经 Nginx 反代成 `wss://`）。
+
+## 兼容 / Compatibility
+
+| 项目 / Item | 版本 / Version |
+|---|---|
+| 配套模组 / Paired mod | **fcwall v0.1.0**（Minecraft **26.2** / Fabric） |
+| 运行时 / Runtime | Java **25+** |
+| 协议 / Protocol | 自定义 v2 二进制协议 |
+
 ## 中文
 轻量级帧输入同步中枢（Hub），为 FCWall 模组提供权威帧裁定。**只同步按键/帧，不传画面**。传输为 **WebSocket**（推荐经 Nginx 反代成 `wss://`）。一帧一条二进制消息（自定义 v2 协议，MAGIC/VERSION/TYPE/SEQ/ROOMID + payload）。
 
