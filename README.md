@@ -8,6 +8,13 @@
 
 配套 **FCWall 模组 v0.1.0（Minecraft 26.2 / Fabric）** 的多人同步中枢。**只同步按键/帧，不传画面**，传输为 **WebSocket**（推荐经 Nginx 反代成 `wss://`）。
 
+## 设计亮点 / Highlights
+
+- **极轻量**：纯 WebSocket 服务端，**不含模拟、渲染、视频编解码**；一个 fat jar、单进程即可，CPU/内存占用很低，单机可承载多房间。A pure WebSocket server with **no emulation / rendering / video codecs** — one fat jar, low CPU/RAM, many rooms per machine.
+- **带宽极低**：只转发按键与帧号（每帧仅数十字节，**KB/s 量级**），画面在客户端本地模拟，**不做任何画面传输**。Syncs only inputs & frame numbers (**KB/s-level**); video is rendered locally on clients — nothing streamed.
+- **权威帧裁定 + 低延迟**：服务端统一裁定帧顺序，配合异步发送（每连接有界队列 + 发送线程、`TCP_NODELAY`），保证多端一致且低延迟。Server-authoritative frame ordering with async per-connection send queues + `TCP_NODELAY` for consistency and low latency.
+- **易部署、安全边界清晰**：只绑 `127.0.0.1`，经 Nginx 反代 `wss://` 单端口对外，不直接暴露端口。Bind to `127.0.0.1`, fronted by Nginx `wss://` on a single port.
+
 ## 兼容 / Compatibility
 
 | 项目 / Item | 版本 / Version |
